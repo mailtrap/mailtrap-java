@@ -26,14 +26,11 @@ public class InboundReplyRequest extends AbstractModel {
     @Valid
     private Address from;
 
-    @Valid
-    private List<Address> to;
+    private List<@Valid Address> to;
 
-    @Valid
-    private List<Address> cc;
+    private List<@Valid Address> cc;
 
-    @Valid
-    private List<Address> bcc;
+    private List<@Valid Address> bcc;
 
     @JsonProperty("reply_to")
     @Valid
@@ -45,8 +42,7 @@ public class InboundReplyRequest extends AbstractModel {
 
     private String category;
 
-    @Valid
-    private List<EmailAttachment> attachments;
+    private List<@Valid EmailAttachment> attachments;
 
     private Map<String, String> headers;
 
