@@ -20,7 +20,6 @@ public class MailtrapBatchMail extends AbstractModel {
 
     @NotNull
     @Size(min = 1)
-    @Valid
-    private List<MailtrapMail> requests;
+    private List<@Valid MailtrapMail> requests;
 
 }

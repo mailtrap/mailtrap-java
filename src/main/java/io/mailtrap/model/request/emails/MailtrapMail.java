@@ -24,8 +24,7 @@ public class MailtrapMail extends AbstractModel {
     private Address from;
 
     @NotEmpty
-    @Valid
-    private List<Address> to;
+    private List<@Valid Address> to;
 
     private List<Address> cc;
 
@@ -34,8 +33,7 @@ public class MailtrapMail extends AbstractModel {
     @JsonProperty("reply_to")
     private Address replyTo;
 
-    @Valid
-    private List<EmailAttachment> attachments;
+    private List<@Valid EmailAttachment> attachments;
 
     /**
      * 'Content-Transfer-Encoding' header will be ignored and replaced with 'quoted-printable'
