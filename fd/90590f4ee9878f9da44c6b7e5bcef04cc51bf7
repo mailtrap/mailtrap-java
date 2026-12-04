@@ -1,0 +1,31 @@
+src/main/java/io/mailtrap/model/request/emails/BatchEmailBase.java
+  s_b53ffdde140018::t_665095555a7ad2 38
+src/main/java/io/mailtrap/model/request/emails/MailtrapMail.java
+  s_b53ffdde140018::t_665095555a7ad2 36
+  s_b53ffdde140018::t_0122338c38eccf 27
+src/main/java/io/mailtrap/model/request/inbound/InboundReplyRequest.java
+  s_b53ffdde140018::t_665095555a7ad2 29,31,33,45
+src/main/java/io/mailtrap/model/request/emails/MailtrapBatchMail.java
+  s_b53ffdde140018::t_665095555a7ad2 23
+src/main/java/io/mailtrap/model/request/inbound/InboundForwardRequest.java
+  s_b53ffdde140018::t_665095555a7ad2 32,34,36,48
+src/test/java/io/mailtrap/MailtrapValidatorTest.java
+  s_b53ffdde140018::t_d9fce86403cc94 56-68
+  s_b53ffdde140018::t_c9c080434c5cf4 4,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fd90590f4ee9878f9da44c6b7e5bcef04cc51bf7",
+  "prompts": {},
+  "sessions": {
+    "s_b53ffdde140018": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "980384e9-93f6-4baf-b2ed-6db550e373d1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Marcin Klocek <marcin.klocek@railsware.com>"
+    }
+  }
+}
