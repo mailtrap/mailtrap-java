@@ -6,6 +6,7 @@
 ### Changes
 * Add rejected_at to the thread message delivery by @piobeny in https://github.com/mailtrap/mailtrap-java/pull/95
 * Add Subscription Topics and topic fields on campaigns, contacts, imports, suppressions, email logs and webhooks by @Rabsztok in https://github.com/mailtrap/mailtrap-java/pull/96
+* Move @Valid onto list type arguments by @mklocek in https://github.com/mailtrap/mailtrap-java/pull/104
 ### Dependencies
 * Bump the actions group with 6 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-java/pull/98
 * Bump the junit group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-java/pull/100
