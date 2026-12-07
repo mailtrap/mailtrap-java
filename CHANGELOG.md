@@ -1,3 +1,23 @@
+## [1.12.0] - 2026-12-07
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Changes
+* Add rejected_at to the thread message delivery by @piobeny in https://github.com/mailtrap/mailtrap-java/pull/95
+* Add Subscription Topics and topic fields on campaigns, contacts, imports, suppressions, email logs and webhooks by @Rabsztok in https://github.com/mailtrap/mailtrap-java/pull/96
+### Dependencies
+* Bump the actions group with 6 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-java/pull/98
+* Bump the junit group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-java/pull/100
+* Bump the jackson group across 1 directory with 4 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-java/pull/99
+* Bump the minor-and-patch group across 1 directory with 12 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-java/pull/97
+* Bump org.glassfish.expressly:expressly from 5.0.0 to 6.0.0 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-java/pull/102
+* Bump org.hibernate.validator:hibernate-validator from 8.0.1.Final to 9.2.0.Final by @dependabot[bot] in https://github.com/mailtrap/mailtrap-java/pull/103
+* Bump org.jetbrains:annotations from 24.1.0 to 26.1.0 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-java/pull/101
+
+
+**Full Changelog**: https://github.com/mailtrap/mailtrap-java/compare/v1.11.1...v1.12.0
+
 ## [1.11.1] - 2026-11-12
 
 ## What's Changed
