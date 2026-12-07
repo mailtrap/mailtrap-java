@@ -35,8 +35,7 @@ public class BatchEmailBase {
      */
     private String html;
 
-    @Valid
-    private List<EmailAttachment> attachments;
+    private List<@Valid EmailAttachment> attachments;
 
     /**
      * 'Content-Transfer-Encoding' header will be ignored and replaced with 'quoted-printable'
