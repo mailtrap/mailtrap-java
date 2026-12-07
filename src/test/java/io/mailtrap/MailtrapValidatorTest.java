@@ -1,10 +1,12 @@
 package io.mailtrap;
 
 import io.mailtrap.model.request.emails.Address;
+import io.mailtrap.model.request.emails.MailtrapMail;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -49,6 +51,19 @@ class MailtrapValidatorTest {
         final String violationsAsString = mailtrapValidator.validateAndGetViolationsAsString(invalidAddress);
 
         assertEquals("email=must be a well-formed email address", violationsAsString);
+    }
+
+    @Test
+    void validate_WithInvalidAddressInList_ShouldReturnNestedError() {
+        final MailtrapMail mail = MailtrapMail.builder()
+                .from(new Address("sender@example.com"))
+                .to(List.of(new Address("recipient@example.com"), new Address("qwerty")))
+                .build();
+
+        final Map<String, String> errors = mailtrapValidator.validate(mail);
+
+        assertEquals(1, errors.size());
+        assertEquals("must be a well-formed email address", errors.get("to[1].email"));
     }
 
 }
