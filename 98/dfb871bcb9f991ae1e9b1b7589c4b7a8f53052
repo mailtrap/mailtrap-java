@@ -1,0 +1,34 @@
+README.md
+  h_68ae9308e52348 382
+examples/java/io/mailtrap/examples/contacts/ListContactsExample.java
+  h_68ae9308e52348 1-43
+src/main/java/io/mailtrap/api/contacts/Contacts.java
+  h_68ae9308e52348 5,12-23
+src/main/java/io/mailtrap/api/contacts/ContactsImpl.java
+  h_68ae9308e52348 9-10,17-19,28-45
+src/main/java/io/mailtrap/api/contacts/ContactsListFilter.java
+  h_68ae9308e52348 1-52
+src/main/java/io/mailtrap/model/response/contacts/ContactsListResponse.java
+  h_68ae9308e52348 1-17
+src/main/java/io/mailtrap/model/response/contacts/ContactsPagination.java
+  h_68ae9308e52348 1-45
+src/test/java/io/mailtrap/api/contacts/ContactsImplTest.java
+  h_68ae9308e52348 13,15,40-42,49-59,105-166
+src/test/resources/api/contacts/listContactsBySegmentResponse.json
+  h_68ae9308e52348 1-28
+src/test/resources/api/contacts/listContactsLastPageResponse.json
+  h_68ae9308e52348 1-26
+src/test/resources/api/contacts/listContactsResponse.json
+  h_68ae9308e52348 1-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "98dfb871bcb9f991ae1e9b1b7589c4b7a8f53052",
+  "prompts": {},
+  "humans": {
+    "h_68ae9308e52348": {
+      "author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
