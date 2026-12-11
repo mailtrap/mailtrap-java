@@ -1,0 +1,70 @@
+README.md
+  h_68ae9308e52348 384
+examples/java/io/mailtrap/examples/contactsegments/ContactSegmentsExample.java
+  h_68ae9308e52348 1-67
+src/main/java/io/mailtrap/api/contactsegments/ContactSegmentListFilter.java
+  h_68ae9308e52348 1-29
+src/main/java/io/mailtrap/api/contactsegments/ContactSegments.java
+  h_68ae9308e52348 1-67
+src/main/java/io/mailtrap/api/contactsegments/ContactSegmentsImpl.java
+  h_68ae9308e52348 1-76
+src/main/java/io/mailtrap/client/api/MailtrapContactsApi.java
+  h_68ae9308e52348 9,27
+src/main/java/io/mailtrap/factory/MailtrapClientFactory.java
+  h_68ae9308e52348 16,135,138
+src/main/java/io/mailtrap/model/request/contactsegments/ContactSegmentCondition.java
+  h_68ae9308e52348 1-38
+src/main/java/io/mailtrap/model/request/contactsegments/CreateContactSegmentRequest.java
+  h_68ae9308e52348 1-35
+src/main/java/io/mailtrap/model/request/contactsegments/UpdateContactSegmentRequest.java
+  h_68ae9308e52348 1-35
+src/main/java/io/mailtrap/model/response/contactsegments/ContactSegment.java
+  h_68ae9308e52348 1-32
+src/main/java/io/mailtrap/model/response/contactsegments/ContactSegmentListResponse.java
+  h_68ae9308e52348 1-19
+src/main/java/io/mailtrap/model/response/contactsegments/ContactSegmentResponse.java
+  h_68ae9308e52348 1-13
+src/main/java/io/mailtrap/model/response/contactsegments/ContactSegmentStats.java
+  h_68ae9308e52348 1-25
+src/main/java/io/mailtrap/model/response/contactsegments/ContactSegmentWithStats.java
+  h_68ae9308e52348 1-17
+src/main/java/io/mailtrap/model/response/contactsegments/ContactSegmentWithStatsResponse.java
+  h_68ae9308e52348 1-13
+src/test/java/io/mailtrap/api/contactsegments/ContactSegmentsImplTest.java
+  h_68ae9308e52348 1-214
+src/test/resources/api/contactsegments/clearedContactSegmentResponse.json
+  h_68ae9308e52348 1-9
+src/test/resources/api/contactsegments/contactSegmentResponse.json
+  h_68ae9308e52348 1-45
+src/test/resources/api/contactsegments/contactSegmentWithoutConditionsResponse.json
+  h_68ae9308e52348 1-9
+src/test/resources/api/contactsegments/createContactSegmentRequest.json
+  h_68ae9308e52348 1-40
+src/test/resources/api/contactsegments/createContactSegmentWithoutConditionsRequest.json
+  h_68ae9308e52348 1-3
+src/test/resources/api/contactsegments/getContactSegmentResponse.json
+  h_68ae9308e52348 1-49
+src/test/resources/api/contactsegments/listContactSegmentsPageResponse.json
+  h_68ae9308e52348 1-20
+src/test/resources/api/contactsegments/listContactSegmentsResponse.json
+  h_68ae9308e52348 1-63
+src/test/resources/api/contactsegments/updateContactSegmentClearConditionsRequest.json
+  h_68ae9308e52348 1-3
+src/test/resources/api/contactsegments/updateContactSegmentConditionsRequest.json
+  h_68ae9308e52348 1-39
+src/test/resources/api/contactsegments/updateContactSegmentNameRequest.json
+  h_68ae9308e52348 1-3
+src/test/resources/api/contactsegments/updatedContactSegmentResponse.json
+  h_68ae9308e52348 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "97bd0091c6f1f7a72f4db655079ea383846a9cb8",
+  "prompts": {},
+  "humans": {
+    "h_68ae9308e52348": {
+      "author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
