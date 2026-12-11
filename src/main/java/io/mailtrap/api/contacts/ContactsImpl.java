@@ -6,18 +6,41 @@ import io.mailtrap.config.MailtrapConfig;
 import io.mailtrap.http.RequestData;
 import io.mailtrap.model.request.contacts.CreateContactRequest;
 import io.mailtrap.model.request.contacts.UpdateContactRequest;
+import io.mailtrap.model.response.contacts.ContactStatus;
+import io.mailtrap.model.response.contacts.ContactsListResponse;
 import io.mailtrap.model.response.contacts.CreateContactResponse;
 import io.mailtrap.model.response.contacts.GetContactResponse;
 import io.mailtrap.model.response.contacts.UpdateContactResponse;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.Optional;
+
+import static io.mailtrap.http.RequestData.entry;
 
 public class ContactsImpl extends ApiResource implements Contacts {
 
     public ContactsImpl(final MailtrapConfig config) {
         super(config);
         this.apiHost = Constants.GENERAL_HOST;
+    }
+
+    @Override
+    public ContactsListResponse getContacts(final long accountId, final ContactsListFilter filter) {
+        final var queryParams = RequestData.buildQueryParams(
+            entry("list_id", Optional.ofNullable(filter).map(ContactsListFilter::getListId)),
+            entry("segment_id", Optional.ofNullable(filter).map(ContactsListFilter::getSegmentId)),
+            entry("status", Optional.ofNullable(filter).map(ContactsListFilter::getStatus).map(ContactStatus::getValue)),
+            entry("email", Optional.ofNullable(filter).map(ContactsListFilter::getEmail)),
+            entry("per_page", Optional.ofNullable(filter).map(ContactsListFilter::getPerPage)),
+            entry("token", Optional.ofNullable(filter).map(ContactsListFilter::getToken))
+        );
+
+        return httpClient.get(
+            String.format(apiHost + "/api/accounts/%d/contacts", accountId),
+            new RequestData(queryParams),
+            ContactsListResponse.class
+        );
     }
 
     @Override

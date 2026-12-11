@@ -1,0 +1,63 @@
+{
+  "data": [
+    {
+      "id": 12,
+      "name": "Engaged Acme customers",
+      "conditions": [
+        [
+          {
+            "name": "fields.company",
+            "operator": "ci_contain",
+            "value": "acme"
+          },
+          {
+            "name": "email",
+            "operator": "ends_with",
+            "value": "@acme.com"
+          }
+        ],
+        [
+          {
+            "name": "contact_events",
+            "operator": "nested_contain",
+            "value": [
+              {
+                "name": "event_type",
+                "operator": "equal",
+                "value": "open"
+              },
+              {
+                "name": "campaign_id",
+                "operator": "optional_equal",
+                "value": null
+              },
+              {
+                "name": "created_at",
+                "operator": "within_last_day",
+                "value": 30
+              }
+            ]
+          }
+        ]
+      ],
+      "created_at": "2026-11-20T10:15:30.123Z",
+      "updated_at": "2026-11-21T08:02:11.456Z"
+    },
+    {
+      "id": 13,
+      "name": "Spring sale audience",
+      "conditions": [],
+      "created_at": "2026-11-21T09:40:05.789Z",
+      "updated_at": "2026-11-21T09:40:05.789Z"
+    }
+  ],
+  "pagination": {
+    "token": 1,
+    "prev_token": null,
+    "next_token": null,
+    "first_url": "https://mailtrap.io/api/contacts/segments?token=1",
+    "prev_url": null,
+    "current_url": "https://mailtrap.io/api/contacts/segments?token=1",
+    "next_url": null
+  }
+}

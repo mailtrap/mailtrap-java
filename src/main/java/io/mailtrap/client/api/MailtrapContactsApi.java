@@ -6,6 +6,7 @@ import io.mailtrap.api.contactfields.ContactFields;
 import io.mailtrap.api.contactimports.ContactImports;
 import io.mailtrap.api.contactlists.ContactLists;
 import io.mailtrap.api.contacts.Contacts;
+import io.mailtrap.api.contactsegments.ContactSegments;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.Accessors;
@@ -23,4 +24,5 @@ public class MailtrapContactsApi {
     private final ContactFields contactFields;
     private final ContactExports contactExports;
     private final ContactEvents contactEvents;
+    private final ContactSegments contactSegments;
 }

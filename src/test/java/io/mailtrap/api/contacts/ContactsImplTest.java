@@ -10,7 +10,9 @@ import io.mailtrap.model.request.contacts.UpdateContact;
 import io.mailtrap.model.request.contacts.UpdateContactRequest;
 import io.mailtrap.model.response.contacts.ContactAction;
 import io.mailtrap.model.response.contacts.ContactStatus;
+import io.mailtrap.model.response.contacts.ContactsListResponse;
 import io.mailtrap.model.response.contacts.CreateContactResponse;
+import io.mailtrap.model.response.contacts.GetContactData;
 import io.mailtrap.model.response.contacts.GetContactResponse;
 import io.mailtrap.model.response.contacts.UpdateContactResponse;
 import io.mailtrap.testutils.BaseTest;
@@ -35,12 +37,26 @@ class ContactsImplTest extends BaseTest {
     private final String topicsEmailEncoded = URLEncoder.encode(topicsEmail, StandardCharsets.UTF_8);
     private final String unreadableTopicsEmail = "unreadable-topics@example.com";
     private final String unreadableTopicsEmailEncoded = URLEncoder.encode(unreadableTopicsEmail, StandardCharsets.UTF_8);
+    private final long segmentId = 12L;
+    private final long listId = 3229L;
+    private final String nextToken = "WzE3NDI4MjA2MDAyMzAsIjAxOGRkNWUzLWY2ZDItN2MwMC04ZjliLWU1YzNmMmQ4YTEzMiJd";
 
     private Contacts api;
 
     @BeforeEach
     public void init() {
         final TestHttpClient httpClient = new TestHttpClient(List.of(
+                DataMock.build(Constants.GENERAL_HOST + "/api/accounts/" + accountId + "/contacts",
+                        "GET", null, "api/contacts/listContactsResponse.json"),
+
+                DataMock.build(Constants.GENERAL_HOST + "/api/accounts/" + accountId + "/contacts",
+                        "GET", null, "api/contacts/listContactsBySegmentResponse.json",
+                        Map.of("segment_id", segmentId, "status", "subscribed", "per_page", 1)),
+
+                DataMock.build(Constants.GENERAL_HOST + "/api/accounts/" + accountId + "/contacts",
+                        "GET", null, "api/contacts/listContactsLastPageResponse.json",
+                        Map.of("list_id", listId, "email", "john@", "token", nextToken)),
+
                 DataMock.build(Constants.GENERAL_HOST + "/api/accounts/" + accountId + "/contacts",
                         "POST", "api/contacts/createContactRequest.json", "api/contacts/createContactResponse.json"),
 
@@ -84,6 +100,68 @@ class ContactsImplTest extends BaseTest {
                 .build();
 
         api = MailtrapClientFactory.createMailtrapClient(testConfig).contactsApi().contacts();
+    }
+
+    @Test
+    void test_getContacts() {
+        final ContactsListResponse response = api.getContacts(accountId, null);
+
+        assertNotNull(response);
+        assertEquals(2, response.getData().size());
+
+        final GetContactData first = response.getData().get(0);
+        assertEquals(contactUUID, first.getId());
+        assertEquals("john.smith@example.com", first.getEmail());
+        assertEquals(ContactStatus.SUBSCRIBED, first.getStatus());
+        assertEquals(List.of(1L, 2L), first.getListIds());
+        assertEquals(Map.of("first_name", "John", "last_name", "Smith"), first.getFields());
+        assertEquals(1742820600230L, first.getCreatedAt());
+        assertEquals(1742820600230L, first.getUpdatedAt());
+
+        final GetContactData second = response.getData().get(1);
+        assertEquals(ContactStatus.UNSUBSCRIBED, second.getStatus());
+        assertEquals(List.of(3L), second.getListIds());
+
+        assertNull(response.getPagination().getToken());
+        assertNull(response.getPagination().getPrevToken());
+        assertEquals("WzE3NDI5MDY5OTkxMjMsIjAxOGRkNWUzLWY2ZDItN2MwMC04ZjliLTAwMDAwMDAwMDAwMiJd",
+                response.getPagination().getNextToken());
+        assertNull(response.getPagination().getPrevUrl());
+    }
+
+    @Test
+    void test_getContacts_bySegmentAndStatus() {
+        final ContactsListFilter filter = ContactsListFilter.builder()
+                .segmentId(segmentId)
+                .status(ContactStatus.SUBSCRIBED)
+                .perPage(1)
+                .build();
+
+        final ContactsListResponse response = api.getContacts(accountId, filter);
+
+        assertNotNull(response);
+        assertEquals(1, response.getData().size());
+        assertEquals(ContactStatus.SUBSCRIBED, response.getData().get(0).getStatus());
+        assertEquals(nextToken, response.getPagination().getNextToken());
+    }
+
+    @Test
+    void test_getContacts_nextPageByListAndEmail() {
+        final ContactsListFilter filter = ContactsListFilter.builder()
+                .listId(listId)
+                .email("john@")
+                .token(nextToken)
+                .build();
+
+        final ContactsListResponse response = api.getContacts(accountId, filter);
+
+        assertNotNull(response);
+        assertEquals(1, response.getData().size());
+        assertEquals(List.of(listId), response.getData().get(0).getListIds());
+        assertEquals(nextToken, response.getPagination().getToken());
+        // the last page
+        assertNull(response.getPagination().getNextToken());
+        assertNull(response.getPagination().getNextUrl());
     }
 
     @Test

@@ -13,6 +13,7 @@ import io.mailtrap.api.contactfields.ContactFieldsImpl;
 import io.mailtrap.api.contactimports.ContactImportsImpl;
 import io.mailtrap.api.contactlists.ContactListsImpl;
 import io.mailtrap.api.contacts.ContactsImpl;
+import io.mailtrap.api.contactsegments.ContactSegmentsImpl;
 import io.mailtrap.api.emailcampaigns.EmailCampaignsImpl;
 import io.mailtrap.api.emailtemplates.EmailTemplatesImpl;
 import io.mailtrap.api.inbound.InboundFoldersImpl;
@@ -131,9 +132,10 @@ public final class MailtrapClientFactory {
         final var contactFields = new ContactFieldsImpl(config, VALIDATOR);
         final var contactExports = new ContactExportsImpl(config);
         final var contactEvents = new ContactEventsImpl(config);
+        final var contactSegments = new ContactSegmentsImpl(config);
 
         return new MailtrapContactsApi(contactLists, contacts, contactImports, contactFields, contactExports,
-                contactEvents);
+                contactEvents, contactSegments);
     }
 
     private static MailtrapGeneralApi createGeneralApi(final MailtrapConfig config) {
