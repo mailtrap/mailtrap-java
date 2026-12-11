@@ -381,6 +381,7 @@ You can find the [Mailtrap Java API reference](https://mailtrap.github.io/mailtr
 - [Contacts](examples/java/io/mailtrap/examples/contacts/ContactsExample.java)
 - [List Contacts](examples/java/io/mailtrap/examples/contacts/ListContactsExample.java)
 - [Contact Lists](examples/java/io/mailtrap/examples/contactlists/ContactListsExample.java)
+- [Contact Segments](examples/java/io/mailtrap/examples/contactsegments/ContactSegmentsExample.java)
 - [Contact Exports](examples/java/io/mailtrap/examples/contactexports/ContactExportsExample.java)
 - [Contact Fields](examples/java/io/mailtrap/examples/contactfields/ContactFieldsExample.java)
 - [Contact Imports](examples/java/io/mailtrap/examples/contactimports/ContactImportsExample.java)
