@@ -1,3 +1,14 @@
+## [1.12.1] - 2026-12-16
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Dependencies
+* Bump the minor-and-patch group with 2 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-java/pull/106
+
+
+**Full Changelog**: https://github.com/mailtrap/mailtrap-java/compare/v1.12.0...v1.12.1
+
 ## [1.12.0] - 2026-12-07
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->

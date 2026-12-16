@@ -19,20 +19,20 @@ As a Maven dependency:
 <dependency>
     <groupId>io.mailtrap</groupId>
     <artifactId>mailtrap-java</artifactId>
-    <version>1.12.0</version>
+    <version>1.12.1</version>
 </dependency>
 ```
 
 As a Gradle Groovy dependency:
 
 ```groovy
-implementation 'io.mailtrap:mailtrap-java:1.12.0'
+implementation 'io.mailtrap:mailtrap-java:1.12.1'
 ```
 
 As a Gradle Kotlin DSL dependency:
 
 ```kotlin
-implementation("io.mailtrap:mailtrap-java:1.12.0")
+implementation("io.mailtrap:mailtrap-java:1.12.1")
 ```
 
 ## Usage
