@@ -40,5 +40,13 @@ public class ListContactsExample {
             filter.setToken(nextToken);
             System.out.println(contacts.getContacts(ACCOUNT_ID, filter).getData());
         }
+
+        // Deleted contacts are kept until the billing cycle ends. The list returns them only with the DELETED status.
+        final var deletedFilter = ContactsListFilter.builder()
+            .status(ContactStatus.DELETED)
+            .build();
+
+        contacts.getContacts(ACCOUNT_ID, deletedFilter).getData().forEach(contact ->
+            System.out.println(contact.getEmail() + " is deleted permanently at " + contact.getPermanentDeletionAt()));
     }
 }
