@@ -1,0 +1,33 @@
+src/main/java/io/mailtrap/api/contacts/Contacts.java
+  s_474682a8ec282c::t_4566620c1b4682 36-37,46-50
+src/main/java/io/mailtrap/api/contacts/ContactsListFilter.java
+  s_474682a8ec282c::t_a5f086d5231da8 33-34
+src/main/java/io/mailtrap/model/response/contacts/ContactStatus.java
+  s_474682a8ec282c::t_fc27b1fe3d0166 10-12
+src/main/java/io/mailtrap/model/response/contacts/GetContactData.java
+  s_474682a8ec282c::t_a9f37447efd19b 29-43
+src/test/java/io/mailtrap/api/contacts/ContactsImplTest.java
+  s_474682a8ec282c::t_71a626bac1d389 40-41,62-65,84-86,176-192,236-238,265-275
+src/test/java/io/mailtrap/http/impl/DefaultMailtrapHttpClientTest.java
+  s_474682a8ec282c::t_9a7d2a5ed432da 20,99-108
+src/test/resources/api/contacts/getDeletedContactResponse.json
+  s_474682a8ec282c::t_88cea1993eefb5 1-20
+src/test/resources/api/contacts/listDeletedContactsResponse.json
+  s_474682a8ec282c::t_1b4570121570de 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8d0d034fbc06c1e2b02672c0ef23cd127a8fcab4",
+  "prompts": {},
+  "sessions": {
+    "s_474682a8ec282c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3d09bd0-5500-41ec-ae84-0536d77d112b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
