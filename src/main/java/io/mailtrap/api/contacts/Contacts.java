@@ -33,7 +33,8 @@ public interface Contacts {
     CreateContactResponse createContact(long accountId, CreateContactRequest request);
 
     /**
-     * Get contact using id or email (URL encoded)
+     * Get contact using id or email (URL encoded). A Deleted contact is returned too, with the status
+     * {@link io.mailtrap.model.response.contacts.ContactStatus#DELETED}.
      *
      * @param accountId unique account ID
      * @param idOrEmail contact ID or Email
@@ -42,7 +43,11 @@ public interface Contacts {
     GetContactResponse getContact(long accountId, String idOrEmail);
 
     /**
-     * Delete contact using id or email (URL encoded)
+     * Delete contact using id or email (URL encoded). A contact that had a campaign or automation email
+     * delivered to it in the current billing cycle is kept as Deleted until the cycle ends, and still counts
+     * toward the contacts limit. Any other contact is deleted permanently at once. To see which happened, call
+     * {@link #getContact}: it returns the kept contact with the status
+     * {@link io.mailtrap.model.response.contacts.ContactStatus#DELETED}.
      *
      * @param accountId unique account ID
      * @param idOrEmail contact ID or Email

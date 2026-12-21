@@ -30,7 +30,8 @@ public class ContactsListFilter {
     private Long segmentId;
 
     /**
-     * Only contacts with this subscription status.
+     * Only contacts with this status. Deleted contacts are left out unless it is
+     * {@link ContactStatus#DELETED}.
      */
     private ContactStatus status;
 
