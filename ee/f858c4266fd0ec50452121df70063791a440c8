@@ -1,0 +1,21 @@
+examples/java/io/mailtrap/examples/contacts/ContactsExample.java
+  s_474682a8ec282c::t_151684fd49ad97 70-71
+examples/java/io/mailtrap/examples/contacts/ListContactsExample.java
+  s_474682a8ec282c::t_bd8efd527640c2 43-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eef858c4266fd0ec50452121df70063791a440c8",
+  "prompts": {},
+  "sessions": {
+    "s_474682a8ec282c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3d09bd0-5500-41ec-ae84-0536d77d112b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
