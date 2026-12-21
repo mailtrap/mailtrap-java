@@ -1,0 +1,16 @@
+examples/java/io/mailtrap/examples/contacts/ListContactsExample.java
+  h_68ae9308e52348 36-37
+src/main/java/io/mailtrap/model/response/contacts/ContactsPagination.java
+  h_68ae9308e52348 25-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c0f3052b6af47263e442f0b090dc14b4e57e81a7",
+  "prompts": {},
+  "humans": {
+    "h_68ae9308e52348": {
+      "author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
