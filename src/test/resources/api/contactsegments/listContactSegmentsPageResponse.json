@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": 13,
+      "name": "Spring sale audience",
+      "conditions": [],
+      "created_at": "2026-11-21T09:40:05.789Z",
+      "updated_at": "2026-11-21T09:40:05.789Z"
+    }
+  ],
+  "pagination": {
+    "token": 2,
+    "prev_token": 1,
+    "next_token": 3,
+    "first_url": "https://mailtrap.io/api/contacts/segments?per_page=1&token=1",
+    "prev_url": "https://mailtrap.io/api/contacts/segments?per_page=1&token=1",
+    "current_url": "https://mailtrap.io/api/contacts/segments?per_page=1&token=2",
+    "next_url": "https://mailtrap.io/api/contacts/segments?per_page=1&token=3"
+  }
+}

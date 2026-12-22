@@ -1,0 +1,26 @@
+{
+  "data": [
+    {
+      "id": "018dd5e3-f6d2-7c00-8f9b-000000000003",
+      "email": "john.doe@example.com",
+      "created_at": 1742993399456,
+      "updated_at": 1743079799789,
+      "list_ids": [
+        3229
+      ],
+      "status": "subscribed",
+      "fields": {
+        "first_name": "John"
+      }
+    }
+  ],
+  "pagination": {
+    "token": "WzE3NDI4MjA2MDAyMzAsIjAxOGRkNWUzLWY2ZDItN2MwMC04ZjliLWU1YzNmMmQ4YTEzMiJd",
+    "prev_token": null,
+    "next_token": null,
+    "first_url": "https://mailtrap.io/api/contacts?email=john%40&list_id=3229",
+    "prev_url": null,
+    "current_url": "https://mailtrap.io/api/contacts?email=john%40&list_id=3229&token=WzE3NDI4MjA2MDAyMzAsIjAxOGRkNWUzLWY2ZDItN2MwMC04ZjliLWU1YzNmMmQ4YTEzMiJd",
+    "next_url": null
+  }
+}

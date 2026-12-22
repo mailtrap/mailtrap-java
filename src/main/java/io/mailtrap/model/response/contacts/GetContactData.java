@@ -30,6 +30,8 @@ public class GetContactData {
      * The contact's subscription topic preferences, one entry per topic and sending domain it
      * covers. {@code null} when the account doesn't have subscription topics, or when the
      * preferences couldn't be read: then retry, rather than take the contact as subscribed.
+     * Always {@code null} in contacts from
+     * {@link io.mailtrap.api.contacts.Contacts#getContacts}: the list doesn't return the preferences.
      */
     @JsonProperty("subscription_topics")
     private List<ContactSubscriptionTopic> subscriptionTopics;
