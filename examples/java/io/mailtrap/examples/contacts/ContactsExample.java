@@ -67,6 +67,8 @@ public class ContactsExample {
                 .updateContact(ACCOUNT_ID, EMAIL, topicsUpdateRequest).getData().getSubscriptionTopics());
         });
 
+        // A contact that had a campaign or automation email delivered to it in the current billing cycle is kept
+        // as Deleted until the cycle ends: getContact still returns it, with the DELETED status.
         client.contactsApi().contacts().deleteContact(ACCOUNT_ID, EMAIL);
     }
 

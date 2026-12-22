@@ -27,6 +27,21 @@ public class GetContactData {
     private Long updatedAt;
 
     /**
+     * Deletion time as a Unix timestamp in milliseconds. Only on a contact with the
+     * {@link ContactStatus#DELETED} status, otherwise {@code null}.
+     */
+    @JsonProperty("deleted_at")
+    private Long deletedAt;
+
+    /**
+     * When the billing cycle ends and the contact is deleted permanently, as a Unix timestamp in
+     * milliseconds. Only on a contact with the {@link ContactStatus#DELETED} status, otherwise
+     * {@code null}.
+     */
+    @JsonProperty("permanent_deletion_at")
+    private Long permanentDeletionAt;
+
+    /**
      * The contact's subscription topic preferences, one entry per topic and sending domain it
      * covers. {@code null} when the account doesn't have subscription topics, or when the
      * preferences couldn't be read: then retry, rather than take the contact as subscribed.
