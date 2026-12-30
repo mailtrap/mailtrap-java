@@ -1,3 +1,17 @@
+## [1.13.0] - 2026-12-30
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Changes
+* Add Contact Segments API and contacts list by @oshchyhol in https://github.com/mailtrap/mailtrap-java/pull/107
+### Dependencies
+* Bump org.apache.maven.plugins:maven-surefire-plugin from 3.6.1 to 3.7.0 in the minor-and-patch group by @dependabot[bot] in https://github.com/mailtrap/mailtrap-java/pull/109
+* Bump the jackson group with 3 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-java/pull/111
+
+
+**Full Changelog**: https://github.com/mailtrap/mailtrap-java/compare/v1.12.1...v1.13.0
+
 ## [1.12.1] - 2026-12-16
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->

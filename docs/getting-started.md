@@ -17,20 +17,20 @@ Maven dependency:
 <dependency>
     <groupId>io.mailtrap</groupId>
     <artifactId>mailtrap-java</artifactId>
-    <version>1.12.1</version>
+    <version>1.13.0</version>
 </dependency>
 ```
 
 Gradle Groovy dependency:
 
 ```groovy
-implementation 'io.mailtrap:mailtrap-java:1.12.1'
+implementation 'io.mailtrap:mailtrap-java:1.13.0'
 ```
 
 Gradle Kotlin DSL dependency:
 
 ```kotlin
-implementation("io.mailtrap:mailtrap-java:1.12.1")
+implementation("io.mailtrap:mailtrap-java:1.13.0")
 ```
 
 ### 2. Authentication
