@@ -37,6 +37,8 @@ class ContactsImplTest extends BaseTest {
     private final String topicsEmailEncoded = URLEncoder.encode(topicsEmail, StandardCharsets.UTF_8);
     private final String unreadableTopicsEmail = "unreadable-topics@example.com";
     private final String unreadableTopicsEmailEncoded = URLEncoder.encode(unreadableTopicsEmail, StandardCharsets.UTF_8);
+    private final String deletedEmail = "deleted@example.com";
+    private final String deletedEmailEncoded = URLEncoder.encode(deletedEmail, StandardCharsets.UTF_8);
     private final long segmentId = 12L;
     private final long listId = 3229L;
     private final String nextToken = "WzE3NDI4MjA2MDAyMzAsIjAxOGRkNWUzLWY2ZDItN2MwMC04ZjliLWU1YzNmMmQ4YTEzMiJd";
@@ -58,6 +60,10 @@ class ContactsImplTest extends BaseTest {
                         Map.of("list_id", listId, "email", "john@", "token", nextToken)),
 
                 DataMock.build(Constants.GENERAL_HOST + "/api/accounts/" + accountId + "/contacts",
+                        "GET", null, "api/contacts/listDeletedContactsResponse.json",
+                        Map.of("status", "deleted")),
+
+                DataMock.build(Constants.GENERAL_HOST + "/api/accounts/" + accountId + "/contacts",
                         "POST", "api/contacts/createContactRequest.json", "api/contacts/createContactResponse.json"),
 
                 DataMock.build(Constants.GENERAL_HOST + "/api/accounts/" + accountId + "/contacts",
@@ -74,6 +80,9 @@ class ContactsImplTest extends BaseTest {
 
                 DataMock.build(Constants.GENERAL_HOST + "/api/accounts/" + accountId + "/contacts/" + unreadableTopicsEmailEncoded,
                         "PATCH", "api/contacts/updateContactUnsubscribedFalseRequest.json", "api/contacts/updateContactTopicsOnlyResponse.json"),
+
+                DataMock.build(Constants.GENERAL_HOST + "/api/accounts/" + accountId + "/contacts/" + deletedEmailEncoded,
+                        "GET", null, "api/contacts/getDeletedContactResponse.json"),
 
                 DataMock.build(Constants.GENERAL_HOST + "/api/accounts/" + accountId + "/contacts/" + emailEncoded,
                         "GET", null, "api/contacts/getContactResponse.json"),
@@ -165,6 +174,23 @@ class ContactsImplTest extends BaseTest {
     }
 
     @Test
+    void test_getContacts_deleted() {
+        final ContactsListFilter filter = ContactsListFilter.builder()
+                .status(ContactStatus.DELETED)
+                .build();
+
+        final ContactsListResponse response = api.getContacts(accountId, filter);
+
+        assertNotNull(response);
+        assertEquals(1, response.getData().size());
+
+        final GetContactData contact = response.getData().get(0);
+        assertEquals(ContactStatus.DELETED, contact.getStatus());
+        assertEquals(1742997912345L, contact.getDeletedAt());
+        assertEquals(1744450200000L, contact.getPermanentDeletionAt());
+    }
+
+    @Test
     void test_createContact() {
         final CreateContactRequest request = new CreateContactRequest(new CreateContact(email, Map.of("first_name", "Nick"), List.of(1L, 2L)));
 
@@ -207,6 +233,9 @@ class ContactsImplTest extends BaseTest {
         assertEquals(List.of(1L, 2L, 3L), response.getData().getListIds());
         assertEquals(1742820600230L, response.getData().getCreatedAt());
         assertEquals(1742820600230L, response.getData().getUpdatedAt());
+        // only a Deleted contact has the two dates
+        assertNull(response.getData().getDeletedAt());
+        assertNull(response.getData().getPermanentDeletionAt());
         // an account without subscription topics gets no subscription_topics key
         assertNull(response.getData().getSubscriptionTopics());
     }
@@ -231,6 +260,17 @@ class ContactsImplTest extends BaseTest {
         assertNotNull(response);
         assertEquals(unreadableTopicsEmail, response.getData().getEmail());
         assertNull(response.getData().getSubscriptionTopics());
+    }
+
+    @Test
+    void test_getContact_deleted() {
+        final GetContactResponse response = api.getContact(accountId, deletedEmail);
+
+        assertNotNull(response);
+        assertEquals(contactUUID, response.getData().getId());
+        assertEquals(ContactStatus.DELETED, response.getData().getStatus());
+        assertEquals(1742997912345L, response.getData().getDeletedAt());
+        assertEquals(1744450200000L, response.getData().getPermanentDeletionAt());
     }
 
     @Test

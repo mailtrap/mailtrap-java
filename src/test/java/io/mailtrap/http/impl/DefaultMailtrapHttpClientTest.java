@@ -17,6 +17,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class DefaultMailtrapHttpClientTest {
@@ -93,6 +94,16 @@ class DefaultMailtrapHttpClientTest {
 
         assertEquals(503, exception.getStatusCode());
         assertEquals(serverErrorMessage(503), exception.getMessage());
+    }
+
+    @Test
+    void deleteWithResponseBody_returnsNull() {
+        // deleting a contact answers 200 with the contact when it is kept as Deleted, and 204 otherwise
+        final String url = respond("/api/contacts/018dd5e3-f6d2-7c00-8f9b-e5c3f2d8a132", 200,
+            "{\"data\": {\"id\": \"018dd5e3-f6d2-7c00-8f9b-e5c3f2d8a132\", \"status\": \"deleted\", "
+                + "\"deleted_at\": 1742997912345, \"permanent_deletion_at\": 1744450200000}}");
+
+        assertNull(client.delete(url, new RequestData(), Void.class));
     }
 
     private static String serverErrorMessage(final int statusCode) {

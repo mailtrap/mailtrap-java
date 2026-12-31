@@ -7,7 +7,9 @@ public enum ContactStatus {
 
     // if email was NOT in suppression list
     SUBSCRIBED("subscribed"),
-    UNSUBSCRIBED("unsubscribed");
+    UNSUBSCRIBED("unsubscribed"),
+    // a deleted contact that is kept until the billing cycle ends
+    DELETED("deleted");
 
     private final String value;
 
